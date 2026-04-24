@@ -19,4 +19,4 @@ COPY --from=builder /app/package*.json ./
 ENV NODE_ENV=production
 RUN npm i --ignore-scripts --omit=dev
 
-ENTRYPOINT ["node", "dist/index.js"]
+ENTRYPOINT ["sh", "-c", "node dist/index.js --http 0.0.0.0:${PORT:-8000} --preset onenote --enable-dynamic-registration"]
