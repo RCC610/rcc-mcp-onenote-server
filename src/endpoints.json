@@ -664,6 +664,20 @@
     "llmTip": "Deletes a OneNote page permanently. This cannot be undone."
   },
   {
+    "pathPattern": "/me/onenote/pages",
+    "method": "get",
+    "toolName": "search-onenote-pages",
+    "scopes": ["Notes.Read"],
+    "llmTip": "Search and list OneNote pages across all notebooks. Pass $search with a keyword to search page titles and content (OneNote indexes OCR text from images too). Example: $search=\"meeting notes Q3\". Use $select to limit returned fields (recommended: id,title,createdDateTime,lastModifiedDateTime,contentUrl,parentSection) to keep responses small. Use $top to bound page size (start with 10–20). Sort with $orderby (e.g. 'lastModifiedDateTime desc'). Cannot combine $search with $filter. This returns only page metadata — call get-onenote-page-content with a page id to read full HTML."
+  },
+  {
+    "pathPattern": "/me/onenote/pages/{onenotePage-id}/onenotePatchContent",
+    "method": "post",
+    "toolName": "update-onenote-page",
+    "scopes": ["Notes.ReadWrite"],
+    "llmTip": "Patch content of an existing OneNote page. Body: { commands: [ { target, action, position?, content } ] }. target is an element id (e.g. '#para-123'), or 'body'/'title'. action is 'replace' | 'append' | 'prepend' | 'insert'. position ('before' | 'after') applies to 'insert'. content is an HTML fragment. Before updating, call get-onenote-page-content with includeIDs=true to fetch element ids. Keep each patch under 1MB; cap at 100 commands per call. Docs: https://learn.microsoft.com/graph/api/page-update."
+  },
+  {
     "pathPattern": "/me/todo/lists",
     "method": "get",
     "toolName": "list-todo-task-lists",
